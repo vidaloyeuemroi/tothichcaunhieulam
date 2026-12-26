@@ -1,271 +1,557 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HaiSauThangNam</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HaiSauThangNam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 
-    body {
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #ffe6ee 0%, #fff4e8 50%, #e8f4ff 100%);
-      color: #4a3538;
-      overflow-x: hidden;
-    }
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
 
-    .card {
-      width: 100%;
-      max-width: 420px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-radius: 28px;
-      padding: 28px 24px;
-      text-align: center;
-      box-shadow: 0 18px 40px rgba(235, 130, 158, 0.22);
-      border: 2px solid #ffd6e2;
-      position: relative;
-    }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
+            min-height: 100dvh;
+            background: linear-gradient(135deg, #ffe6f0 0%, #fff5f8 50%, #ffd6e7 100%);
+            font-family: 'Quicksand', 'Segoe UI', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-    .screen {
-      display: none;
-      animation: fadeIn 0.35s ease;
-    }
+        .bg-effects {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100dvh;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
 
-    .screen.active {
-      display: block;
-    }
+        .falling-item {
+            position: absolute;
+            top: -10%;
+            pointer-events: none;
+            user-select: none;
+            animation: fallDown linear infinite;
+            opacity: 0.85;
+        }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+        @keyframes fallDown {
+            0% { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0; }
+            12% { opacity: 0.85; }
+            88% { opacity: 0.75; }
+            100% { transform: translateY(115dvh) rotate(360deg) translateX(20px); opacity: 0; }
+        }
 
-    .badge {
-      display: inline-block;
-      background: #ffe1eb;
-      color: #d64572;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
+        .app-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
 
-    .emoji {
-      font-size: 54px;
-      margin-bottom: 12px;
-      display: block;
-    }
+        .card {
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 28px;
+            padding: 28px 20px;
+            border: 2px solid #ffc2d4;
+            box-shadow: 0 12px 35px rgba(255, 105, 160, 0.18);
+            text-align: center;
+            position: relative;
+        }
 
-    h1 {
-      font-size: 24px;
-      line-height: 1.35;
-      color: #c93b68;
-      margin-bottom: 12px;
-    }
+        .hidden {
+            display: none !important;
+        }
 
-    p {
-      font-size: 15px;
-      line-height: 1.65;
-      color: #5c4347;
-      margin-bottom: 16px;
-    }
+        .fade-in {
+            animation: fadeInSoft 0.55s ease forwards;
+        }
 
-    .letter-box {
-      text-align: left;
-      background: #fff9fb;
-      border: 1.5px dashed #f5b3c7;
-      border-radius: 18px;
-      padding: 18px 16px;
-      margin: 16px 0 20px;
-      font-size: 14.5px;
-      line-height: 1.7;
-      color: #4f3a3e;
-    }
+        @keyframes fadeInSoft {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
 
-    .letter-box p {
-      margin-bottom: 10px;
-    }
+        .envelope-circle {
+            width: 78px;
+            height: 78px;
+            margin: 0 auto 16px;
+            background: #fff0f5;
+            border-radius: 50%;
+            border: 2px solid #ffc2d4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 16px rgba(244, 114, 182, 0.18);
+            animation: heartbeat 1.8s ease-in-out infinite;
+        }
 
-    .letter-box p:last-child {
-      margin-bottom: 0;
-    }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.08); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.06); }
+            70% { transform: scale(1); }
+        }
 
-    .signature {
-      text-align: right;
-      font-weight: 700;
-      color: #c93b68;
-      margin-top: 12px;
-    }
+        .heading-cursive {
+            font-family: 'Dancing Script', cursive;
+            font-size: 31px;
+            font-weight: 700;
+            color: #e11d74;
+            line-height: 1.25;
+            margin: 0 0 12px;
+            overflow-wrap: break-word;
+        }
 
-    .btn-group {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 8px;
-      position: relative;
-    }
+        .subtext {
+            font-size: 15px;
+            font-weight: 600;
+            color: #555;
+            line-height: 1.6;
+            margin: 0 0 24px;
+            overflow-wrap: break-word;
+        }
 
-    button {
-      width: 100%;
-      border: none;
-      border-radius: 16px;
-      padding: 13px 18px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
-    }
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+        }
 
-    button:active {
-      transform: scale(0.97);
-    }
+        .btn {
+            width: 100%;
+            padding: 13px 20px;
+            border-radius: 999px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 15.5px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            user-select: none;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+        }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #ff7aa2, #f04e7f);
-      color: #fff;
-      box-shadow: 0 8px 18px rgba(240, 78, 127, 0.28);
-    }
+        .btn-primary {
+            background: linear-gradient(135deg, #ff7eb3 0%, #ff4d94 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(255, 77, 148, 0.35);
+        }
 
-    .btn-secondary {
-      background: #fff0f5;
-      color: #b84266;
-      border: 1.5px solid #f7c4d4;
-    }
+        .btn-primary:active {
+            transform: scale(0.96);
+        }
 
-    .btn-ghost {
-      background: transparent;
-      color: #9e757f;
-      font-size: 13.5px;
-      padding: 8px;
-    }
+        .btn-secondary {
+            background: #ffffff;
+            color: #777;
+            border: 1.5px solid #ffc2d4;
+            box-shadow: 0 4px 10px rgba(235, 115, 155, 0.12);
+        }
 
-    .status-note {
-      font-size: 13px;
-      color: #a87b86;
-      margin-top: 10px;
-      min-height: 18px;
-    }
-  </style>
+        .btn-secondary:active {
+            transform: scale(0.96);
+            background: #fff0f5;
+        }
+
+        .btn-small {
+            padding: 10px 18px;
+            font-size: 14px;
+            color: #e11d74;
+            border: 1.5px solid #ff9ec2;
+            background: #ffffff;
+        }
+
+        .ribbon-badge {
+            display: inline-block;
+            max-width: 100%;
+            background: #ffe4ec;
+            color: #e11d74;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            border: 1px solid #ffc2d4;
+            line-height: 1.4;
+        }
+
+        .letter-box {
+            width: 100%;
+            text-align: left;
+            background: #fff9fb;
+            border: 1.5px dashed #ffb3c6;
+            border-radius: 20px;
+            padding: 18px 16px;
+            margin-bottom: 16px;
+        }
+
+        .letter-salutation {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            font-weight: 700;
+            color: #e11d74;
+            margin: 0 0 10px;
+        }
+
+        .letter-paragraph {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #4a4a4a;
+            line-height: 1.65;
+            margin: 0 0 12px;
+            overflow-wrap: break-word;
+        }
+
+        .letter-highlight {
+            color: #d61b6c;
+            font-weight: 700;
+        }
+
+        .letter-signature {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 25px;
+            font-weight: 700;
+            color: #ff2e82;
+            margin: 8px 0 0;
+        }
+
+        .toast {
+            min-height: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #db2777;
+            margin: 0 0 10px;
+        }
+
+        .celebration-emoji {
+            font-size: 48px;
+            margin-bottom: 10px;
+            animation: heartbeat 1.4s ease-in-out infinite;
+        }
+
+        .celebration-text {
+            font-size: 15px;
+            font-weight: 600;
+            color: #4a4a4a;
+            line-height: 1.7;
+            margin: 0 0 22px;
+            text-align: left;
+            background: #fff9fb;
+            border: 1.5px dashed #ffb3c6;
+            border-radius: 20px;
+            padding: 16px;
+            overflow-wrap: break-word;
+        }
+
+        .celebration-text p {
+            margin: 0 0 10px;
+        }
+
+        .celebration-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .burst-item {
+            position: fixed;
+            pointer-events: none;
+            z-index: 99;
+            font-size: 22px;
+            animation: burstOut 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes burstOut {
+            0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot)); opacity: 0; }
+        }
+    </style>
 </head>
 <body>
-  <main class="card">
-    <!-- Slide 1 -->
-    <section id="screen-intro" class="screen active">
-      <div class="badge">Bunny Garden • 26/05</div>
-      <span class="emoji">🐰</span>
-      <h1>Sự thật chỉ có một</h1>
-      <p>Tớ có một chuyện giữ trong lòng khá lâu rồi. Hôm nay tớ không muốn giấu nữa, cậu mở ra đọc giúp tớ nhé.</p>
-      <div class="btn-group">
-        <button class="btn-primary" onclick="showScreen('screen-letter')">Mở thư ra xem</button>
-      </div>
-    </section>
+    <div class="bg-effects" id="bgEffects" aria-hidden="true"></div>
 
-    <!-- Slide 2: Thư tỏ tình -->
-    <section id="screen-letter" class="screen">
-      <div class="badge">Gửi Phương Ly</div>
-      <h1>Một lá thư nhỏ</h1>
-      <div class="letter-box">
-        <p>Chào cậu,</p>
-        <p>Tính ra tớ đã thích thầm cậu gần 4 năm rồi. Năm cuối cấp trôi qua nhanh quá, tớ sợ nếu cứ im lặng mãi thì sau này sẽ thấy tiếc.</p>
-        <p>Tớ không giỏi nói mấy lời hoa mỹ đâu, chỉ muốn nói thật lòng là tớ rất thích được nói chuyện, học bài và chơi cùng cậu.</p>
-        <p>Nếu cậu thấy thoải mái, cậu có muốn cho tớ một cơ hội không?</p>
-        <div class="signature">— Doraemon</div>
-      </div>
+    <div class="app-wrapper">
+        <!-- BƯỚC 1 -->
+        <section id="step1" class="card fade-in">
+            <div class="ribbon-badge">26/5</div>
 
-      <div class="btn-group">
-        <button class="btn-primary" onclick="respondChoice('Đồng ý')">Đồng ý nhé</button>
-        <button class="btn-secondary" onclick="respondChoice('Cho tớ thêm thời gian suy nghĩ')">Cho tớ thêm thời gian suy nghĩ</button>
-        <button id="dodge-btn" class="btn-ghost" onmouseenter="moveDodgeBtn()" ontouchstart="moveDodgeBtn()">Chưa đâu</button>
-      </div>
-      <div id="status-note" class="status-note"></div>
-    </section>
+            <div class="envelope-circle" aria-hidden="true">
+                <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="16" width="48" height="32" rx="6" fill="#ffffff" stroke="#ff5c9e" stroke-width="3"/>
+                    <path d="M9 18L32 36L55 18" stroke="#ff5c9e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M32 33C28 28 21 27 21 32C21 36 27 36 32 33Z" fill="#ff7eb3"/>
+                    <path d="M32 33C36 28 43 27 43 32C43 36 37 36 32 33Z" fill="#ff7eb3"/>
+                    <circle cx="32" cy="33" r="3" fill="#ff2e82"/>
+                </svg>
+            </div>
 
-    <!-- Slide 3A: Đồng ý -->
-    <section id="screen-yes" class="screen">
-      <span class="emoji">🎉🐰💖</span>
-      <h1>Cảm ơn cậu nhiều lắm!</h1>
-      <p>Tớ vui thật sự luôn ấy. Tớ đã nhận được câu trả lời rồi, từ giờ tụi mình cứ vui vẻ và cùng cố gắng cho năm cuối cấp nhé.</p>
-      <div class="btn-group">
-        <button class="btn-primary" onclick="resetToLetter()">Mở lại thư</button>
-      </div>
-    </section>
+            <h1 class="heading-cursive">Mọi thứ đều ở đây...</h1>
+            <p class="subtext">Sự thật chỉ có một</p>
 
-    <!-- Slide 3B: Thêm thời gian suy nghĩ -->
-    <section id="screen-think" class="screen">
-      <span class="emoji">🌷🐰</span>
-      <h1>Tớ hiểu mà</h1>
-      <p>Cậu cứ từ từ suy nghĩ thoải mái nhé, không cần vội đâu. Dù câu trả lời sau này thế nào thì tớ vẫn rất trân trọng cậu.</p>
-      <div class="btn-group">
-        <button class="btn-primary" onclick="resetToLetter()">Mở lại thư</button>
-      </div>
-    </section>
-  </main>
+            <div class="btn-group">
+                <button id="btnYes" class="btn btn-primary" type="button">Có 💖</button>
+                <button id="btnNo" class="btn btn-secondary" type="button">Chưa đâu 🙈</button>
+            </div>
+        </section>
 
-  <script>
-    // Dán link Formspree của bạn vào đây để nhận thông báo về Gmail
-    const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+        <!-- BƯỚC 2 -->
+        <section id="step2" class="card hidden">
+            <div class="ribbon-badge">Quà thì về trước còn tớ thì về sau</div>
 
-    function showScreen(id) {
-      document.querySelectorAll(".screen").forEach((el) => el.classList.remove("active"));
-      document.getElementById(id).classList.add("active");
-    }
+            <div class="letter-box">
+                <h2 class="letter-salutation">Gửi Phương Ly,</h2>
+                <p class="letter-paragraph">
+                    Hi cậu. Nếu cậu đã quét đến đây thì chắc cũng đoán được phần nào người gửi hộp quà này rồi ha.
+                </p>
+                <p class="letter-paragraph">
+                    Thật ra tớ đã thích thầm cậu cũng được gần 4 năm rồi, nhưng trước giờ cứ giữ mãi trong lòng chứ không dám nói. Năm nay cũng là năm cuối cấp rồi, tớ không muốn làm kẻ nhút nhát và bỏ lỡ cậu thêm một giây phút nào nữa.
+                </p>
+                <p class="letter-paragraph letter-highlight">
+                    Tớ thích cậu. Cậu đồng ý làm người yêu tớ nhé?
+                </p>
+                <p class="letter-signature">— Doraemon</p>
+            </div>
 
-    function resetToLetter() {
-      const dodgeBtn = document.getElementById("dodge-btn");
-      dodgeBtn.style.transform = "translate(0, 0)";
-      document.getElementById("status-note").textContent = "";
-      showScreen("screen-letter");
-    }
+            <div id="toastMsg" class="toast" role="status" aria-live="polite"></div>
 
-    function moveDodgeBtn() {
-      const btn = document.getElementById("dodge-btn");
-      const x = Math.floor(Math.random() * 120) - 60;
-      const y = Math.floor(Math.random() * 36) - 18;
-      btn.style.transform = `translate(${x}px, ${y}px)`;
-    }
+            <div class="btn-group">
+                <button id="btnAgree" class="btn btn-primary" type="button">Đồng ý 💕</button>
+                <button id="btnThink" class="btn btn-secondary" type="button">Cho tớ thêm thời gian suy nghĩ 🌷</button>
+                <button id="btnBackToStep1" class="btn btn-secondary btn-small" type="button">Quay lại</button>
+            </div>
+        </section>
 
-    async function respondChoice(choice) {
-      const status = document.getElementById("status-note");
-      const isValidEndpoint = FORMSPREE_ENDPOINT && !FORMSPREE_ENDPOINT.includes("YOUR_FORM_ID");
+        <!-- BƯỚC 3A: ĐỒNG Ý -->
+        <section id="step3" class="card hidden">
+            <div class="celebration-emoji" aria-hidden="true">🥰✨</div>
+            <h2 class="heading-cursive">Yay!</h2>
+            <div class="celebration-text">
+                <p>
+                    Sau 4 năm ròng rã thì cuối cùng cũng tới lúc điều ước bấy lâu thành sự thật.
+                </p>
+                <p>
+                    Cảm ơn cậu nhiều.
+                </p>
+            </div>
+            <div class="btn-group">
+                <button id="btnReplay" class="btn btn-secondary btn-small" type="button">Mở lại thư</button>
+                <button id="btnBackHome" class="btn btn-secondary btn-small" type="button">Về đầu</button>
+            </div>
+        </section>
 
-      if (isValidEndpoint) {
-        status.textContent = "Đang gửi phản hồi...";
-        try {
-          await fetch(FORMSPREE_ENDPOINT, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Accept": "application/json"
-            },
-            body: JSON.stringify({
-              lua_chon: choice,
-              thoi_gian: new Date().toLocaleString("vi-VN"),
-              trang_web: "HaiSauThangNam"
-            })
-          });
-        } catch (err) {
-          console.log("Gửi thông báo lỗi:", err);
+        <!-- BƯỚC 3B: THÊM THỜI GIAN SUY NGHĨ -->
+        <section id="stepThink" class="card hidden">
+            <div class="celebration-emoji" aria-hidden="true">🌷🐰</div>
+            <h2 class="heading-cursive">Tớ hiểu mà, không vội đâu!</h2>
+            <p class="celebration-text">
+                Cậu cứ suy nghĩ thật thoải mái nhé. Dù lúc nào cậu trả lời, tớ vẫn luôn trân trọng cậu 💗
+            </p>
+            <div class="btn-group">
+                <button id="btnReplayFromThink" class="btn btn-secondary btn-small" type="button">Mở lại thư</button>
+                <button id="btnBackHomeFromThink" class="btn btn-secondary btn-small" type="button">Về đầu</button>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xzegyaap';
+
+        const bgEffects = document.getElementById('bgEffects');
+        const symbols = ['🌸', '💗', '✨', '🎀', '💕', '🌷'];
+
+        function spawnFallingItem() {
+            const item = document.createElement('span');
+            item.className = 'falling-item';
+            item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+            const left = Math.random() * 94 + 3;
+            const duration = 6.5 + Math.random() * 5.5;
+            const size = 14 + Math.random() * 10;
+
+            item.style.left = left + '%';
+            item.style.fontSize = size + 'px';
+            item.style.animationDuration = duration + 's';
+            item.style.animationDelay = (Math.random() * 1.5) + 's';
+
+            bgEffects.appendChild(item);
+            setTimeout(() => item.remove(), (duration + 2.5) * 1000);
         }
-      }
 
-      status.textContent = "";
-      if (choice === "Đồng ý") {
-        showScreen("screen-yes");
-      } else {
-        showScreen("screen-think");
-      }
-    }
-  </script>
+        for (let i = 0; i < 12; i++) spawnFallingItem();
+        setInterval(spawnFallingItem, 1000);
+
+        function fireBurst(x, y, count = 28) {
+            const burstSymbols = ['💖', '💗', '🌸', '🎀', '✨', '💕'];
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'burst-item';
+                el.textContent = burstSymbols[Math.floor(Math.random() * burstSymbols.length)];
+
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 55 + Math.random() * 130;
+                const tx = Math.cos(angle) * dist;
+                const ty = Math.sin(angle) * dist - 24;
+                const rot = (Math.random() - 0.5) * 300;
+
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+                el.style.setProperty('--tx', tx + 'px');
+                el.style.setProperty('--ty', ty + 'px');
+                el.style.setProperty('--rot', rot + 'deg');
+
+                bgEffects.appendChild(el);
+                setTimeout(() => el.remove(), 1150);
+            }
+        }
+
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        const stepThink = document.getElementById('stepThink');
+        const toastMsg = document.getElementById('toastMsg');
+
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
+        const btnAgree = document.getElementById('btnAgree');
+        const btnThink = document.getElementById('btnThink');
+        const btnBackToStep1 = document.getElementById('btnBackToStep1');
+        const btnReplay = document.getElementById('btnReplay');
+        const btnBackHome = document.getElementById('btnBackHome');
+        const btnReplayFromThink = document.getElementById('btnReplayFromThink');
+        const btnBackHomeFromThink = document.getElementById('btnBackHomeFromThink');
+
+        function switchStep(fromEl, toEl) {
+            fromEl.classList.add('hidden');
+            toEl.classList.remove('hidden');
+            toEl.classList.add('fade-in');
+        }
+
+        async function sendFormspreeNotification(choice) {
+            if (!FORMSPREE_ENDPOINT || FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID')) return;
+            try {
+                await fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        site: 'HaiSauThangNam',
+                        choice,
+                        time: new Date().toLocaleString('vi-VN')
+                    })
+                });
+            } catch (e) {
+                console.warn('Formspree send failed:', e);
+            }
+        }
+
+        const noTexts = ['Chưa đâu 🙈', 'Ơ kìa! 😝', 'Bấm nhầm rồi~', 'Không né được đâu!', 'Bấm "Có" kìa 💖'];
+        let noIndex = 0;
+
+        function dodgeNoButton(e) {
+            if (e) e.preventDefault();
+
+            const rect = btnNo.getBoundingClientRect();
+            const btnW = Math.min(rect.width || 160, 220);
+            const btnH = rect.height || 46;
+            const pad = 16;
+
+            const maxX = Math.max(pad, window.innerWidth - btnW - pad);
+            const maxY = Math.max(pad, window.innerHeight - btnH - pad);
+
+            const randomX = pad + Math.random() * (maxX - pad);
+            const randomY = pad + Math.random() * (maxY - pad);
+
+            btnNo.style.position = 'fixed';
+            btnNo.style.zIndex = '50';
+            btnNo.style.width = 'auto';
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+
+            noIndex = (noIndex + 1) % noTexts.length;
+            btnNo.textContent = noTexts[noIndex];
+        }
+
+        function resetNoButton() {
+            btnNo.style.position = 'static';
+            btnNo.style.zIndex = 'auto';
+            btnNo.style.width = '100%';
+            btnNo.style.left = '';
+            btnNo.style.top = '';
+            btnNo.textContent = noTexts[0];
+            noIndex = 0;
+        }
+
+        btnNo.addEventListener('mouseenter', dodgeNoButton);
+        btnNo.addEventListener('touchstart', dodgeNoButton, { passive: false });
+        btnNo.addEventListener('click', dodgeNoButton);
+
+        btnYes.addEventListener('click', () => {
+            const rect = btnYes.getBoundingClientRect();
+            fireBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 26);
+            resetNoButton();
+            toastMsg.textContent = '';
+            switchStep(step1, step2);
+        });
+
+        btnBackToStep1.addEventListener('click', () => {
+            resetNoButton();
+            toastMsg.textContent = '';
+            switchStep(step2, step1);
+        });
+
+        btnAgree.addEventListener('click', async () => {
+            const rect = btnAgree.getBoundingClientRect();
+            fireBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 36);
+            setTimeout(() => {
+                fireBurst(window.innerWidth * 0.3, window.innerHeight * 0.35, 20);
+                fireBurst(window.innerWidth * 0.7, window.innerHeight * 0.35, 20);
+            }, 220);
+
+            toastMsg.textContent = 'Đang gửi phản hồi...';
+            await sendFormspreeNotification('Đồng ý 💕');
+            toastMsg.textContent = '';
+            switchStep(step2, step3);
+        });
+
+        btnThink.addEventListener('click', async () => {
+            toastMsg.textContent = 'Đang gửi phản hồi...';
+            await sendFormspreeNotification('Cho tớ thêm thời gian suy nghĩ 🌷');
+            toastMsg.textContent = '';
+            switchStep(step2, stepThink);
+        });
+
+        btnReplay.addEventListener('click', () => switchStep(step3, step2));
+        btnReplayFromThink.addEventListener('click', () => switchStep(stepThink, step2));
+
+        btnBackHome.addEventListener('click', () => {
+            resetNoButton();
+            switchStep(step3, step1);
+        });
+        btnBackHomeFromThink.addEventListener('click', () => {
+            resetNoButton();
+            switchStep(stepThink, step1);
+        });
+    </script>
 </body>
 </html>
