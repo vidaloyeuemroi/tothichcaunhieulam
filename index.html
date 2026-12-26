@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HaiSauThangNam</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #ffe6ee 0%, #fff4e8 50%, #e8f4ff 100%);
+      color: #4a3538;
+      overflow-x: hidden;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(235, 130, 158, 0.22);
+      border: 2px solid #ffd6e2;
+      position: relative;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffe1eb;
+      color: #d64572;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .emoji {
+      font-size: 54px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    h1 {
+      font-size: 24px;
+      line-height: 1.35;
+      color: #c93b68;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #5c4347;
+      margin-bottom: 16px;
+    }
+
+    .letter-box {
+      text-align: left;
+      background: #fff9fb;
+      border: 1.5px dashed #f5b3c7;
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin: 16px 0 20px;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: #4f3a3e;
+    }
+
+    .letter-box p {
+      margin-bottom: 10px;
+    }
+
+    .letter-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .signature {
+      text-align: right;
+      font-weight: 700;
+      color: #c93b68;
+      margin-top: 12px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+      position: relative;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff7aa2, #f04e7f);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(240, 78, 127, 0.28);
+    }
+
+    .btn-secondary {
+      background: #fff0f5;
+      color: #b84266;
+      border: 1.5px solid #f7c4d4;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #9e757f;
+      font-size: 13.5px;
+      padding: 8px;
+    }
+
+    .status-note {
+      font-size: 13px;
+      color: #a87b86;
+      margin-top: 10px;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <!-- Slide 1 -->
+    <section id="screen-intro" class="screen active">
+      <div class="badge">Bunny Garden • 26/05</div>
+      <span class="emoji">🐰</span>
+      <h1>Sự thật chỉ có một</h1>
+      <p>Tớ có một chuyện giữ trong lòng khá lâu rồi. Hôm nay tớ không muốn giấu nữa, cậu mở ra đọc giúp tớ nhé.</p>
+      <div class="btn-group">
+        <button class="btn-primary" onclick="showScreen('screen-letter')">Mở thư ra xem</button>
+      </div>
+    </section>
+
+    <!-- Slide 2: Thư tỏ tình -->
+    <section id="screen-letter" class="screen">
+      <div class="badge">Gửi Phương Ly</div>
+      <h1>Một lá thư nhỏ</h1>
+      <div class="letter-box">
+        <p>Chào cậu,</p>
+        <p>Tính ra tớ đã thích thầm cậu gần 4 năm rồi. Năm cuối cấp trôi qua nhanh quá, tớ sợ nếu cứ im lặng mãi thì sau này sẽ thấy tiếc.</p>
+        <p>Tớ không giỏi nói mấy lời hoa mỹ đâu, chỉ muốn nói thật lòng là tớ rất thích được nói chuyện, học bài và chơi cùng cậu.</p>
+        <p>Nếu cậu thấy thoải mái, cậu có muốn cho tớ một cơ hội không?</p>
+        <div class="signature">— Doraemon</div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn-primary" onclick="respondChoice('Đồng ý')">Đồng ý nhé</button>
+        <button class="btn-secondary" onclick="respondChoice('Cho tớ thêm thời gian suy nghĩ')">Cho tớ thêm thời gian suy nghĩ</button>
+        <button id="dodge-btn" class="btn-ghost" onmouseenter="moveDodgeBtn()" ontouchstart="moveDodgeBtn()">Chưa đâu</button>
+      </div>
+      <div id="status-note" class="status-note"></div>
+    </section>
+
+    <!-- Slide 3A: Đồng ý -->
+    <section id="screen-yes" class="screen">
+      <span class="emoji">🎉🐰💖</span>
+      <h1>Cảm ơn cậu nhiều lắm!</h1>
+      <p>Tớ vui thật sự luôn ấy. Tớ đã nhận được câu trả lời rồi, từ giờ tụi mình cứ vui vẻ và cùng cố gắng cho năm cuối cấp nhé.</p>
+      <div class="btn-group">
+        <button class="btn-primary" onclick="resetToLetter()">Mở lại thư</button>
+      </div>
+    </section>
+
+    <!-- Slide 3B: Thêm thời gian suy nghĩ -->
+    <section id="screen-think" class="screen">
+      <span class="emoji">🌷🐰</span>
+      <h1>Tớ hiểu mà</h1>
+      <p>Cậu cứ từ từ suy nghĩ thoải mái nhé, không cần vội đâu. Dù câu trả lời sau này thế nào thì tớ vẫn rất trân trọng cậu.</p>
+      <div class="btn-group">
+        <button class="btn-primary" onclick="resetToLetter()">Mở lại thư</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Dán link Formspree của bạn vào đây để nhận thông báo về Gmail
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach((el) => el.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function resetToLetter() {
+      const dodgeBtn = document.getElementById("dodge-btn");
+      dodgeBtn.style.transform = "translate(0, 0)";
+      document.getElementById("status-note").textContent = "";
+      showScreen("screen-letter");
+    }
+
+    function moveDodgeBtn() {
+      const btn = document.getElementById("dodge-btn");
+      const x = Math.floor(Math.random() * 120) - 60;
+      const y = Math.floor(Math.random() * 36) - 18;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    async function respondChoice(choice) {
+      const status = document.getElementById("status-note");
+      const isValidEndpoint = FORMSPREE_ENDPOINT && !FORMSPREE_ENDPOINT.includes("YOUR_FORM_ID");
+
+      if (isValidEndpoint) {
+        status.textContent = "Đang gửi phản hồi...";
+        try {
+          await fetch(FORMSPREE_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              lua_chon: choice,
+              thoi_gian: new Date().toLocaleString("vi-VN"),
+              trang_web: "HaiSauThangNam"
+            })
+          });
+        } catch (err) {
+          console.log("Gửi thông báo lỗi:", err);
+        }
+      }
+
+      status.textContent = "";
+      if (choice === "Đồng ý") {
+        showScreen("screen-yes");
+      } else {
+        showScreen("screen-think");
+      }
+    }
+  </script>
+</body>
+</html>
